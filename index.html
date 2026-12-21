@@ -7,8 +7,21 @@
 <meta name="description" content="생년월일만 넣으면 사주 네 기둥과 2027 정미년 총운·재물·연애·직업운, 공유용 운세카드가 바로 나와요. 재미·참고용.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
 <!-- GA4 연동 대비: 측정 ID 발급 시 gtag.js 스니펫을 추가하면 [data-track] 클릭이 자동으로 이벤트로 전송됩니다. -->
+<link rel="canonical" href="https://gochuzang21-collab.github.io/saju-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 내 운세카드">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="2027 내 운세카드 · 정미년 신년운세">
-<meta property="og:description" content="생년월일만 넣으면 나만의 2027 운세카드가 나와요. 재미·참고용.">
+<meta property="og:description" content="생년월일만 넣으면 사주 네 기둥과 2027 정미년 총운·재물·연애·직업운, 월별 운세와 공유용 운세카드가 바로 나와요. 무료·재미·참고용.">
+<meta property="og:url" content="https://gochuzang21-collab.github.io/saju-2027/">
+<meta property="og:image" content="https://gochuzang21-collab.github.io/saju-2027/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 내 운세카드 — 정미년 신년운세 · 무료 결과 카드 만들기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 내 운세카드 · 정미년 신년운세">
+<meta name="twitter:description" content="생년월일만 넣으면 사주 네 기둥과 2027 정미년 총운·재물·연애·직업운, 월별 운세와 공유용 운세카드가 바로 나와요. 무료·재미·참고용.">
+<meta name="twitter:image" content="https://gochuzang21-collab.github.io/saju-2027/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -55,7 +68,17 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .card .sc i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.9)}
 .card .kw{display:inline-block;margin-top:12px;padding:4px 12px;border:1px solid rgba(255,255,255,.85);border-radius:16px;font-size:13px}
 .card .ft{font-size:11px;opacity:.85}
-.bar2{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0;background:var(--bg)}
+.bar2{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:8px;padding:8px 0;background:var(--bg)}
+.bar2 .cta{font-size:clamp(12.5px,3.6vw,15px);padding:0 4px;white-space:nowrap}
+.sharebar{display:grid;grid-template-columns:1.15fr .85fr .55fr 1.05fr;gap:6px;margin:0 0 16px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px/1.2 "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.sbtn svg{width:15px;height:15px;flex:none}
+.sbtn.primary{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
+.sbtn:not(.primary):hover{border-color:var(--sub)}
+.sbtn:active{transform:translateY(1px)}
+.sbtn:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:60;max-width:calc(100vw - 36px);padding:10px 18px;border-radius:22px;background:var(--btn);color:var(--btnt);font-size:14px;line-height:1.4;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.22);opacity:0;transform:translate(-50%,16px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 #cimg{display:block;max-width:300px;width:100%;margin:0 auto 12px;border-radius:14px}
 .lock{border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
@@ -130,6 +153,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tbadge{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:12px;background:var(--btn);color:var(--btnt);font-size:11px;font-weight:700}
 .tlist{margin:0;padding-left:18px;font-size:14px;line-height:1.8}
 .hide{display:none}
+#cimg.hide{display:none}
+@media (prefers-reduced-motion:reduce){.toast,.sbtn{transition:none}.sbtn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -154,7 +179,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 
 <section id="out" class="hide">
-<div class="bar2"><button class="cta" id="mk" type="button" data-track="card-image">카드 이미지 만들기</button><button class="cta ghost" id="cp" type="button" data-track="copy-text">문구 복사</button></div>
+<div class="bar2"><button class="cta" id="mk" type="button" data-track="card-image">카드 이미지 만들기</button><button class="cta ghost" id="cp" type="button" data-track="copy-text">문구 복사</button><button class="cta js-share" id="sh" type="button" data-track="share-native">공유하기</button></div>
 <h2>내 사주 네 기둥</h2>
 <div class="panel"><div class="pillars" id="pil"></div></div>
 <div class="panel typecard" id="typecard" data-track="type-card">
@@ -186,6 +211,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="card" id="card"></div>
 <img id="cimg" class="hide" alt="내 운세카드 이미지">
 <p class="note" id="cpm" style="margin:0 0 16px;text-align:center"></p>
+<div class="sharebar" role="group" aria-label="SNS로 공유하기">
+<button type="button" class="sbtn primary js-share" id="sh2" data-track="share-native"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>공유하기</button>
+<a class="sbtn" id="sth" data-track="share-threads" href="https://www.threads.net/intent/post?text=2027%20%EC%A0%95%EB%AF%B8%EB%85%84%20%EC%8B%A0%EB%85%84%EC%9A%B4%EC%84%B8%20%E2%80%94%20%EC%83%9D%EB%85%84%EC%9B%94%EC%9D%BC%EB%A7%8C%20%EB%84%A3%EC%9C%BC%EB%A9%B4%20%EB%AC%B4%EB%A3%8C%EB%A1%9C%20%EB%82%B4%20%EC%9A%B4%EC%84%B8%EC%B9%B4%EB%93%9C%EC%99%80%20%EC%9B%94%EB%B3%84%20%EC%9A%B4%EC%84%B8%EA%B0%80%20%EB%82%98%EC%99%80%EC%9A%94.%0Ahttps%3A%2F%2Fgochuzang21-collab.github.io%2Fsaju-2027%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">@</text></svg>스레드</a>
+<a class="sbtn" id="sx" data-track="share-x" href="https://twitter.com/intent/tweet?text=2027%20%EC%A0%95%EB%AF%B8%EB%85%84%20%EC%8B%A0%EB%85%84%EC%9A%B4%EC%84%B8%20%E2%80%94%20%EC%83%9D%EB%85%84%EC%9B%94%EC%9D%BC%EB%A7%8C%20%EB%84%A3%EC%9C%BC%EB%A9%B4%20%EB%AC%B4%EB%A3%8C%EB%A1%9C%20%EB%82%B4%20%EC%9A%B4%EC%84%B8%EC%B9%B4%EB%93%9C%EC%99%80%20%EC%9B%94%EB%B3%84%20%EC%9A%B4%EC%84%B8%EA%B0%80%20%EB%82%98%EC%99%80%EC%9A%94.&amp;url=https%3A%2F%2Fgochuzang21-collab.github.io%2Fsaju-2027%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
+<button type="button" class="sbtn" id="scl" data-track="share-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>링크 복사</button>
+</div>
+<p class="note" style="margin:-6px 0 16px;text-align:center">공유 문구와 카드에는 생년월일·태어난 시간·성별이 담기지 않아요.</p>
 <div class="lock"><p>궁합은 준비 중이에요. 먼저 내 운세카드를 친구에게 공유해 보세요.</p></div>
 <div class="panel teaser" data-track="premium-teaser">
 <span class="tbadge">오픈 준비 중</span>
@@ -205,6 +237,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 <p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 var S=['갑','을','병','정','무','기','경','신','임','계'],B=['자','축','인','묘','진','사','오','미','신','유','술','해'];
 var SE=['목','목','화','화','토','토','금','금','수','수'],BE=['수','토','목','목','토','화','화','토','금','금','토','수'];
@@ -365,6 +398,7 @@ function show(p){
  document.getElementById('lkgrid').innerHTML='<div class="lk"><span class="lkl">행운 컬러</span><b><i class="sw" style="background:'+HEX[lkEl]+'"></i>'+lk.c+'</b></div><div class="lk"><span class="lkl">행운 숫자</span><b>'+lk.n+'</b></div><div class="lk"><span class="lkl">행운 방향</span><b>'+lk.d+'</b></div><div class="lk wide"><span class="lkl">오늘부터 해볼 작은 습관</span><b>'+lk.h+'</b></div>';
  renderMonths(de);
  res='나는 '+name+', 2027 정미년 한 줄 운세: '+line+' · 2027 유형: '+nick;
+ prepareShareFile();
 }
 document.getElementById('g').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var bs=this.children;for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i]===b);gender=Array.prototype.indexOf.call(bs,b)};
 document.getElementById('go').onclick=function(){
@@ -373,11 +407,11 @@ document.getElementById('go').onclick=function(){
  e.textContent='';var a=v.split('-').map(Number);
  show(calc(a[0],a[1],a[2],parseInt(ts.value,10)));
  document.getElementById('in').classList.add('hide');document.getElementById('out').classList.remove('hide');window.scrollTo(0,0)};
-document.getElementById('back').onclick=function(){document.getElementById('out').classList.add('hide');document.getElementById('in').classList.remove('hide');window.scrollTo(0,0)};
+document.getElementById('back').onclick=function(){shareFile=null;document.getElementById('out').classList.add('hide');document.getElementById('in').classList.remove('hide');window.scrollTo(0,0)};
 document.getElementById('cp').onclick=function(){var m=document.getElementById('cpm');
  try{navigator.clipboard.writeText(res).then(function(){m.textContent='복사했어요. 원하는 곳에 붙여넣으세요.'},function(){m.textContent='복사가 막혀 있어요. 카드를 화면 캡처해서 공유해 주세요.'})}catch(x){m.textContent='복사가 막혀 있어요. 카드를 화면 캡처해서 공유해 주세요.'}};
 function wrap(c,t,x,y,w,lh){var ln='',a=t.split('');for(var i=0;i<a.length;i++){var s=ln+a[i];if(c.measureText(s).width>w&&ln){c.fillText(ln,x,y);ln=a[i];y+=lh}else ln=s}c.fillText(ln,x,y)}
-document.getElementById('mk').onclick=function(){var d=cardData,cv=document.createElement('canvas');cv.width=1080;cv.height=1920;var c=cv.getContext('2d');
+function cardCanvas(d){var cv=document.createElement('canvas');cv.width=1080;cv.height=1920;var c=cv.getContext('2d');
  c.fillStyle=HEX[d.de];c.fillRect(0,0,1080,1920);c.fillStyle='#fff';c.textBaseline='top';
  c.font='36px "Noto Sans KR",sans-serif';c.fillText('2027 정미년 · 내 일주',84,140);
  c.font='700 120px "Gowun Batang",serif';c.fillText(d.name,84,220);c.fillText(d.de+' 기운',84,360);
@@ -385,7 +419,55 @@ document.getElementById('mk').onclick=function(){var d=cardData,cv=document.crea
  ['재물','연애','직업'].forEach(function(n,i){var y=1100+i*110;c.font='40px "Noto Sans KR",sans-serif';c.fillText(n,84,y);c.globalAlpha=.9;c.fillRect(210,y+12,d.sc[i]/100*680,26);c.globalAlpha=1;c.fillText(String(d.sc[i]),940,y)});
  c.font='40px "Noto Sans KR",sans-serif';c.fillText('올해 키워드 · '+d.kw,84,1480);
  c.globalAlpha=.85;c.font='30px "Noto Sans KR",sans-serif';c.fillText('재미·참고용 · 2027 내 운세카드',84,1800);
- var im=document.getElementById('cimg');im.src=cv.toDataURL('image/png');im.classList.remove('hide');document.getElementById('cpm').textContent='이미지를 길게 눌러(PC는 우클릭) 저장하세요.';im.scrollIntoView({block:'center'})};
+ c.globalAlpha=.7;c.font='26px "Noto Sans KR",sans-serif';c.fillText('gochuzang21-collab.github.io/saju-2027',84,1848);
+ return cv}
+document.getElementById('mk').onclick=function(){var cv=cardCanvas(cardData),im=document.getElementById('cimg');im.src=cv.toDataURL('image/png');im.classList.remove('hide');document.getElementById('cpm').textContent='이미지를 길게 눌러(PC는 우클릭) 저장하세요.';im.scrollIntoView({block:'center'})};
+var SHARE_URL='https://gochuzang21-collab.github.io/saju-2027/';
+var SHARE_TITLE='2027 내 운세카드 · 정미년 신년운세';
+var SHARE_TEXT='2027 정미년 신년운세 — 생년월일만 넣으면 무료로 내 운세카드와 월별 운세가 나와요.';
+var shareFile=null,shareBusy=false,toastTimer=null;
+function toast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},3600)}
+function copyToClipboard(txt){
+ var ta=function(){var el=document.createElement('textarea');el.value=txt;el.setAttribute('readonly','');el.style.position='fixed';el.style.top='-1000px';el.style.opacity='0';document.body.appendChild(el);el.focus();el.select();try{el.setSelectionRange(0,txt.length)}catch(x){}var ok=false;try{ok=document.execCommand('copy')}catch(x){}document.body.removeChild(el);return ok};
+ if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(txt).then(function(){return true},function(){return ta()})}
+ return Promise.resolve(ta());
+}
+function prepareShareFile(){shareFile=null;if(!cardData||!window.File||typeof cardCanvas!=='function')return;try{var cv=cardCanvas(cardData);if(!cv.toBlob)return;cv.toBlob(function(b){if(!b)return;try{shareFile=new File([b],'2027-fortune-card.png',{type:'image/png'})}catch(x){shareFile=null}},'image/png')}catch(x){shareFile=null}}
+function fallbackShareCopy(){copyToClipboard(SHARE_TEXT+'\n'+SHARE_URL).then(function(ok){toast(ok?'공유 문구와 링크를 복사했어요. 원하는 곳에 붙여넣어 주세요.':'복사가 막혀 있어요. 주소창의 링크를 복사해 공유해 주세요.')})}
+function shareTextOnly(){var p;try{p=navigator.share({title:SHARE_TITLE,text:SHARE_TEXT,url:SHARE_URL})}catch(x){shareBusy=false;fallbackShareCopy();return}Promise.resolve(p).then(function(){shareBusy=false},function(err){shareBusy=false;if(err&&err.name==='AbortError')return;fallbackShareCopy()})}
+function shareNative(){
+ if(shareBusy)return;
+ if(!navigator.share){fallbackShareCopy();return}
+ shareBusy=true;
+ var f=shareFile;
+ if(f){
+  var can=false;try{can=typeof navigator.canShare==='function'&&navigator.canShare({files:[f]})}catch(x){}
+  if(!can){shareTextOnly();return}
+  var p1;try{p1=navigator.share({files:[f],title:SHARE_TITLE,text:SHARE_TEXT+'\n'+SHARE_URL})}catch(x){shareBusy=false;shareTextOnly();return}
+  Promise.resolve(p1).then(function(){shareBusy=false},function(err){shareBusy=false;if(err&&err.name==='AbortError')return;shareTextOnly()});
+  return;
+ }
+ if(cardData&&typeof cardCanvas==='function'){
+  var cv=null;try{cv=cardCanvas(cardData)}catch(x){cv=null}
+  if(cv&&cv.toBlob){
+   cv.toBlob(function(b){
+    if(!b){shareTextOnly();return}
+    var file=null;try{file=new File([b],'2027-fortune-card.png',{type:'image/png'})}catch(x){file=null}
+    if(!file){shareTextOnly();return}
+    shareFile=file;
+    var can=false;try{can=typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})}catch(x){}
+    if(!can){shareTextOnly();return}
+    var p2;try{p2=navigator.share({files:[file],title:SHARE_TITLE,text:SHARE_TEXT+'\n'+SHARE_URL})}catch(x){shareBusy=false;shareTextOnly();return}
+    Promise.resolve(p2).then(function(){shareBusy=false},function(err){shareBusy=false;if(err&&err.name==='AbortError')return;shareTextOnly()});
+   },'image/png');
+   return;
+  }
+ }
+ shareTextOnly();
+}
+var shareBtns=document.querySelectorAll('.js-share');
+for(var sbi=0;sbi<shareBtns.length;sbi++)shareBtns[sbi].addEventListener('click',shareNative);
+document.getElementById('scl').onclick=function(){copyToClipboard(SHARE_URL).then(function(ok){toast(ok?'링크를 복사했어요. 원하는 곳에 붙여넣어 주세요.':'복사가 막혀 있어요. 주소창의 링크를 복사해 주세요.')})};
 document.getElementById('mgrid').onclick=function(ev){var b=ev.target.closest('.mbtn');if(!b)return;selectMonth(parseInt(b.getAttribute('data-mi'),10))};
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-track]'):null;if(!t)return;if(typeof window.gtag==='function'){var lb=t.getAttribute('data-month')||t.getAttribute('data-tab')||t.getAttribute('data-track');window.gtag('event',t.getAttribute('data-track'),{event_category:'saju2027',event_label:lb})}});
 </script>
