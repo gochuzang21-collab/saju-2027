@@ -43,6 +43,8 @@ label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
 input,select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--water);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.birth{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.birth select{min-width:0;padding:8px 6px 8px 10px}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
@@ -163,8 +165,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <h1 class="serif">2027 내 운세카드</h1>
 <p class="lead">생년월일과 태어난 시간을 입력하면 사주 네 기둥과 올해 운세를 바로 보여드려요.</p>
 <form class="panel" id="f" onsubmit="return false">
-<label for="d">생년월일 (양력)</label>
-<input id="d" type="date" min="1930-01-01" max="2025-12-31" value="1990-05-15" style="margin-bottom:14px">
+<label for="by">생년월일 (양력)</label>
+<div class="birth" role="group" aria-label="생년월일 (양력) 선택: 연도, 월, 일">
+<select id="by" aria-label="태어난 연도"></select>
+<select id="bm" aria-label="태어난 월"></select>
+<select id="bd" aria-label="태어난 일"></select>
+</div>
+<input type="hidden" id="d" value="1990-05-15">
 <div class="row">
 <div><label for="t">태어난 시간</label>
 <select id="t"><option value="-1">모름</option></select></div>
@@ -297,6 +304,28 @@ var LUCK={
 };
 var ts=document.getElementById('t');
 for(var i=0;i<12;i++){var o=document.createElement('option');o.value=i;o.textContent=B[i]+'시 ('+HR[i]+')';ts.appendChild(o)}
+/* 생년월일: 연도 → 월 → 일 순서 3칸 선택. 결과값은 기존과 같이 #d(hidden)에 YYYY-MM-DD로 저장 */
+(function(){
+ var by=document.getElementById('by'),bm=document.getElementById('bm'),bd=document.getElementById('bd'),hid=document.getElementById('d');
+ var i,o;
+ for(i=2026;i>=1930;i--){o=document.createElement('option');o.value=String(i);o.textContent=i+'년';by.appendChild(o)}
+ for(i=1;i<=12;i++){o=document.createElement('option');o.value=('0'+i).slice(-2);o.textContent=i+'월';bm.appendChild(o)}
+ by.value='1990';bm.value='05';
+ function pad(n){return ('0'+n).slice(-2)}
+ function lastDay(y,m){if(m===2)return (y%4===0&&y%100!==0)||y%400===0?29:28;return [31,28,31,30,31,30,31,31,30,31,30,31][m-1]}
+ function sync(){hid.value=by.value+'-'+bm.value+'-'+bd.value}
+ function fillDays(keep){
+  var y=parseInt(by.value,10),m=parseInt(bm.value,10),ld=lastDay(y,m),d=keep||parseInt(bd.value,10)||1;
+  if(d>ld)d=ld;
+  bd.innerHTML='';
+  for(i=1;i<=ld;i++){o=document.createElement('option');o.value=pad(i);o.textContent=i+'일';bd.appendChild(o)}
+  bd.value=pad(d);sync();
+ }
+ by.onchange=function(){fillDays(0)};
+ bm.onchange=function(){fillDays(0)};
+ bd.onchange=sync;
+ fillDays(15);
+})();
 function md(n,m){return((n%m)+m)%m}
 function relOf(d,m){if(m===d)return '비화';if(GEN[m]===d)return '인성';if(GEN[d]===m)return '식상';if(CTRL[d]===m)return '재성';return '관성'}
 function flowOf(sc){return sc>=80?{k:'good',t:'기회가 오는 달'}:sc>=70?{k:'mid',t:'무난한 달'}:{k:'warn',t:'조심하면 좋은 달'}}
